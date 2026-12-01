@@ -1,0 +1,23 @@
+name: Render Video
+on:
+  workflow_dispatch:
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Arrange files
+        run: |
+          mkdir -p src public/sfx
+          mv Root.tsx Video.tsx bg.tsx chars.tsx data.ts index.ts scenes.tsx ui.tsx src/
+          mv voice.mp3 public/
+          mv *.wav public/sfx/
+      - run: npm install
+      - run: npx remotion render SecondBuildingMystery out/video.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: out/video.mp4
